@@ -37,9 +37,9 @@ namespace Domain.Entities
             PatientId = patientId;
             DentistId = dentistId;
             DentalOfficeId = dentalOfficeId;
-            Status = AppointmentStatus.Scheduled;
             StartTime = startTime;
             EndTime = endTime;
+            Status = AppointmentStatus.Scheduled;
             Id = Guid.CreateVersion7();
         }
 

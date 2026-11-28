@@ -1,4 +1,5 @@
 ﻿using Domain.Exceptions;
+using Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,25 +12,21 @@ namespace Domain.Entities
     {
         public Guid Id { get; private set; }
         public string Name { get; private set; } = null!;
-        public string Email { get; private set; } = null!;
-        public Dentist(string name,string email)
+        public Email Email { get; private set; } = null!;
+        public Dentist(string name,Email email)
         {
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new BusinessRuleException($"The {nameof(name)} is required");
             }
-            if (string.IsNullOrWhiteSpace(email))
+            if(email is null)
             {
                 throw new BusinessRuleException($"The {nameof(email)} is required");
             }
-            if (!email.Contains("@"))
-            {
-                throw new BusinessRuleException($"The {nameof(email)} is required to @");
-            }
+
             Name = name;
             Email = email;
             Id = Guid.CreateVersion7();
-
         }
     }
 }

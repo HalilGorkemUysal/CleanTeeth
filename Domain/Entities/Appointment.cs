@@ -1,5 +1,6 @@
 ﻿using Domain.Enums;
 using Domain.Exceptions;
+using Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,21 +16,16 @@ namespace Domain.Entities
         public Guid DentistId { get; private set; }
         public Guid DentalOfficeId { get; private set; }
         public AppointmentStatus Status { get; private set; }
-        public DateTime StartTime { get; private set; }
-        public DateTime EndTime { get; private set; }
+        public TimeInterval TimeInterval { get; private set; }
         public Patient? Patient { get; private set; }
         public Dentist? Dentist { get; private set; }
         public DentalOffice? DentalOffice { get; private set; }
 
         public Appointment(Guid patientId, Guid dentistId, Guid dentalOfficeId,
-            DateTime startTime, DateTime endTime)
+            TimeInterval timeInterval)
         {
-            if (startTime > endTime)
-            {
-                throw new BusinessRuleException("The start time can't be after the end time of the appointment");
-            }
 
-            if (startTime < DateTime.UtcNow)
+            if (timeInterval.StartTime < DateTime.UtcNow)
             {
                 throw new BusinessRuleException("The start time can't be in the past");
             }
@@ -37,8 +33,7 @@ namespace Domain.Entities
             PatientId = patientId;
             DentistId = dentistId;
             DentalOfficeId = dentalOfficeId;
-            StartTime = startTime;
-            EndTime = endTime;
+            TimeInterval = timeInterval;
             Status = AppointmentStatus.Scheduled;
             Id = Guid.CreateVersion7();
         }

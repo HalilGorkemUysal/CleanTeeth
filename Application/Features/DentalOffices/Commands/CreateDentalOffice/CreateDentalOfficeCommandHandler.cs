@@ -1,4 +1,5 @@
-﻿using CleanTeeth.Application.Contracts.Repositories;
+﻿using CleanTeeth.Application.Contracts.Persistence;
+using CleanTeeth.Application.Contracts.Repositories;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -11,18 +12,28 @@ namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOff
     public class CreateDentalOfficeCommandHandler
     {
         private readonly IDentalOfficeRepository _repository;
-
-        public CreateDentalOfficeCommandHandler(IDentalOfficeRepository repository)
+        private readonly IUnitOfWork _unitOfWork;
+        public CreateDentalOfficeCommandHandler(IDentalOfficeRepository repository, IUnitOfWork unitOfWork)
         {
             _repository = repository;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<Guid> Handle(CreateDentalOfficeCommand command)
         {
             var dentalOffice = new DentalOffice(command.Name);
-            var result = await _repository.Add(dentalOffice);
+            try
+            {
+                var result = await _repository.Add(dentalOffice);
+                await _unitOfWork.Commit();
+                return result.Id;
+            }
+            catch (Exception)
+            {
+                await _unitOfWork.Rollback();
+                throw;
+            }
 
-            return result.Id;
         }
     }
 }

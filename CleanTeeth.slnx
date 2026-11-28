@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/API/" />
   <Folder Name="/Core/">
-    <Project Path="Domain/Domain.csproj" />
+    <Project Path="Domain/CleanTeeth.Domain.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/" />
-  <Folder Name="/Test/" />
+  <Folder Name="/Test/">
+    <Project Path="CleanTeeth.Tests/CleanTeeth.Tests.csproj" Id="e9dde190-1b75-4590-9d3e-46cecb53eb1d" />
+  </Folder>
 </Solution>

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.ValueObjects
 {
-    public record class Email //record şunu söyler: "İçerikleri aynıysa bunlar aynı şeydir."
+    public record Email //record şunu söyler: "İçerikleri aynıysa bunlar aynı şeydir."
     {                         //Değer aynıysa nesne de aynıdır.
         public string Value { get; } = null!;//Bu değer okunabilir ama değiştirilemez.
                                              //Yalnızca nesne oluşturulurken bir kere atanır.

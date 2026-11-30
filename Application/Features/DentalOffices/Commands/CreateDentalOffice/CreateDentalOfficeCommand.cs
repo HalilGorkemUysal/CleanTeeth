@@ -8,6 +8,6 @@ namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOff
 {
     public class CreateDentalOfficeCommand
     {
-        public required string Name { get; set; }
+        public required string Name { get; set; }//required,nesneyi oluştururken bu property'ye bir değer atamanı ister
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MediatR;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOffice
 {
-    public class CreateDentalOfficeCommand
+    public class CreateDentalOfficeCommand : IRequest<Guid>
     {
         public required string Name { get; set; }//required,nesneyi oluştururken bu property'ye bir değer atamanı ister
     }

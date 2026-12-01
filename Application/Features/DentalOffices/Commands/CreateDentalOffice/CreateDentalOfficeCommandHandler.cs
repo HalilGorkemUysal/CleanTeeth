@@ -3,6 +3,7 @@ using CleanTeeth.Application.Contracts.Repositories;
 using CleanTeeth.Application.Exceptions;
 using Domain.Entities;
 using FluentValidation;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,28 +12,26 @@ using System.Threading.Tasks;
 
 namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOffice
 {
-    public class CreateDentalOfficeCommandHandler
+    public class CreateDentalOfficeCommandHandler : IRequestHandler<CreateDentalOfficeCommand, Guid>
     {
         private readonly IDentalOfficeRepository _repository;
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IValidator<CreateDentalOfficeCommand> _validator;
 
-        public CreateDentalOfficeCommandHandler(IDentalOfficeRepository repository, IUnitOfWork unitOfWork, IValidator<CreateDentalOfficeCommand> validator)
+        public CreateDentalOfficeCommandHandler(IDentalOfficeRepository repository, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _unitOfWork = unitOfWork;
-            _validator = validator;
         }
 
-        public async Task<Guid> Handle(CreateDentalOfficeCommand command)
+        public async Task<Guid> Handle(CreateDentalOfficeCommand command, CancellationToken cancellationToken)
         {
-            var validationResult = await _validator.ValidateAsync(command);
+            //var validationResult = await _validator.ValidateAsync(command);
 
-            if (!validationResult.IsValid)
-            {
-                var customValidation = new CustomValidationException(validationResult);
-                throw customValidation;
-            }
+            //if (!validationResult.IsValid)
+            //{
+            //    var customValidation = new CustomValidationException(validationResult);
+            //    throw customValidation;
+            //}
 
             var dentalOffice = new DentalOffice(command.Name);
             try
@@ -46,7 +45,6 @@ namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOff
                 await _unitOfWork.Rollback();
                 throw;
             }
-
         }
     }
 }

@@ -1,5 +1,7 @@
-﻿using CleanTeeth.Application.Contracts.Repositories;
+﻿using CleanTeeth.Application.Contracts.Persistence;
+using CleanTeeth.Application.Contracts.Repositories;
 using CleenTeeth.Persistence.Repositories;
+using CleenTeeth.Persistence.UnitOfWork;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -20,6 +22,8 @@ namespace CleenTeeth.Persistence
             });
 
             services.AddScoped<IDentalOfficeRepository, DentalOfficeRepository>();
+
+            services.AddScoped<IUnitOfWork, UnitOfWorkEFCore>();
 
             return services;
         }

@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using CleenTeeth.Persistence.Configurations;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,13 @@ namespace CleenTeeth.Persistence
 
         protected CleanTeethDbContext()
         {
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(CleanTeethDbContext).Assembly);
         }
 
         public DbSet<DentalOffice> DentalOffices { get; set; }

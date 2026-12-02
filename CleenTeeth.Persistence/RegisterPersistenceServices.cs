@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using CleanTeeth.Application.Contracts.Repositories;
+using CleenTeeth.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -16,6 +18,8 @@ namespace CleenTeeth.Persistence
             {
                 opt.UseSqlServer("Server=localhost;Database=CleanTeeth;Integrated Security=True;TrustServerCertificate=True;");
             });
+
+            services.AddScoped<IDentalOfficeRepository, DentalOfficeRepository>();
 
             return services;
         }

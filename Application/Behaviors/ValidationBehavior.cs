@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace CleanTeeth.Application.Behaviors
 {
     public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
-        where TRequest : notnull
+        where TRequest : notnull  //<CreateDentalOfficeCommand, Guid>
     {
         private readonly IEnumerable<IValidator<TRequest>> _validators;
 
@@ -21,8 +21,13 @@ namespace CleanTeeth.Application.Behaviors
 
         public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
+            if (!_validators.Any())
+            {
+                return await next();
+            }
             foreach (var validator in _validators)
             {
+
                 var validationResult = await validator.ValidateAsync(request, cancellationToken);
 
                 if (!validationResult.IsValid)

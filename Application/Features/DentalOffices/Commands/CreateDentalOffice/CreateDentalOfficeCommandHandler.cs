@@ -25,13 +25,6 @@ namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOff
 
         public async Task<Guid> Handle(CreateDentalOfficeCommand command, CancellationToken cancellationToken)
         {
-            //var validationResult = await _validator.ValidateAsync(command);
-
-            //if (!validationResult.IsValid)
-            //{
-            //    var customValidation = new CustomValidationException(validationResult);
-            //    throw customValidation;
-            //}
 
             var dentalOffice = new DentalOffice(command.Name);
             try

@@ -4,7 +4,9 @@
     <Project Path="Application/CleanTeeth.Application.csproj" Id="a3a18019-7b48-45c2-aa90-f5acadbbec1a" />
     <Project Path="Domain/CleanTeeth.Domain.csproj" />
   </Folder>
-  <Folder Name="/Infrastructure/" />
+  <Folder Name="/Infrastructure/">
+    <Project Path="CleenTeeth.Persistence/CleenTeeth.Persistence.csproj" Id="b046c938-de55-4ef5-b2c0-2ecb412f9c64" />
+  </Folder>
   <Folder Name="/Test/">
     <Project Path="CleanTeeth.Tests/CleanTeeth.Tests.csproj" Id="e9dde190-1b75-4590-9d3e-46cecb53eb1d" />
   </Folder>

@@ -30,7 +30,7 @@ namespace CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOff
             try
             {
                 var result = await _repository.Add(dentalOffice);
-                await _unitOfWork.Commit();
+                await _unitOfWork.Commit(); /*await _context.SaveChangesAsync();*/
                 return result.Id;
             }
             catch (Exception)

@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/API/" />
+  <Folder Name="/API/">
+    <Project Path="CleanTeeth.API/CleanTeeth.API.csproj" Id="e40da216-80a2-4a76-acce-bf7dc29b62b4" />
+  </Folder>
   <Folder Name="/Core/">
     <Project Path="Application/CleanTeeth.Application.csproj" Id="a3a18019-7b48-45c2-aa90-f5acadbbec1a" />
     <Project Path="Domain/CleanTeeth.Domain.csproj" />

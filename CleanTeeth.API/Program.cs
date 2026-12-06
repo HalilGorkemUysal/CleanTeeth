@@ -1,3 +1,4 @@
+using CleanTeeth.API.Middlewares;
 using CleanTeeth.Application;
 using CleenTeeth.Persistence;
 
@@ -19,6 +20,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseCustomExceptionHandler();
 
 app.UseHttpsRedirection();
 

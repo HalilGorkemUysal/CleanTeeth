@@ -1,9 +1,12 @@
-@CleanTeeth.API_HostAddress = http://localhost:5292/api/DentalOffices/
+@CleanTeeth.API_HostAddress = http://localhost:5292/api/DentalOffices
 
-Post {{CleanTeeth.API_HostAddress}}
+GET {{CleanTeeth.API_HostAddress}}/GetDentalOfficeById/0fA24207-E818-73EE-A5F7-1A099491B679
+Accept: application/json
+
+###
+POST {{CleanTeeth.API_HostAddress}}
 Content-Type: application/json
 
 {
-  "name":"Dental Office A"
+  "name": "Dental Office A"
 }
-###

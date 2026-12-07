@@ -28,7 +28,7 @@ namespace CleanTeeth.API.Middlewares
 
         private Task HandleException(HttpContext context, Exception exception)
         {
-            HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
+            HttpStatusCode statusCode;
 
             var result = JsonSerializer.Serialize(new { Message = "Beklenmeyen bir hata oluştu." });
 
@@ -50,6 +50,7 @@ namespace CleanTeeth.API.Middlewares
                     break;
 
                 default:
+                    statusCode = HttpStatusCode.InternalServerError;
                     break;
             }
 

@@ -1,4 +1,5 @@
 ﻿using CleanTeeth.Application.Behaviors;
+using CleanTeeth.Application.Contracts.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;

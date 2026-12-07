@@ -8,5 +8,8 @@ POST {{CleanTeeth.API_HostAddress}}
 Content-Type: application/json
 
 {
-  "name": "Dental Office A"
+  "name": "Dental Office C"
 }
+###
+GET {{CleanTeeth.API_HostAddress}}
+Accept: application/json

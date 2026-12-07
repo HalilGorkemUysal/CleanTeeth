@@ -1,6 +1,7 @@
 ﻿using CleanTeeth.API.DTOs.DentalOffices;
 using CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOffice;
 using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeDetail;
+using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeList;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,15 @@ namespace CleanTeeth.API.Controllers
         public async Task<IActionResult> GetDentalOfficeById(Guid id)
         {
             var query = new GetDentalOfficeDetailQuery { Id = id };
+
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllDentalOffice()
+        {
+            var query = new GetDentalOfficeListQuery();
 
             var result = await _mediator.Send(query);
             return Ok(result);

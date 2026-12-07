@@ -1,5 +1,6 @@
 ﻿using CleanTeeth.API.DTOs.DentalOffices;
 using CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOffice;
+using CleanTeeth.Application.Features.DentalOffices.Commands.DeleteDentalOffice;
 using CleanTeeth.Application.Features.DentalOffices.Commands.UpdateDentalOffice;
 using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeDetail;
 using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeList;
@@ -55,6 +56,15 @@ namespace CleanTeeth.API.Controllers
                 Id = id,
                 Name = updateDentalOfficeDto.Name
             };
+
+            await _mediator.Send(command);
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteDentalOffice(Guid id)
+        {
+            var command = new DeleteDentalOfficeCommand { Id = id };
 
             await _mediator.Send(command);
             return NoContent();

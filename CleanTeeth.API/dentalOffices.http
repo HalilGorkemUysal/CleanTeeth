@@ -1,6 +1,6 @@
 @CleanTeeth.API_HostAddress = http://localhost:5292/api/DentalOffices
 
-GET {{CleanTeeth.API_HostAddress}}/GetDentalOfficeById/00000000-0000-0000-0000-000000000001
+GET {{CleanTeeth.API_HostAddress}}/GetDentalOfficeById/01a24207-e818-73ee-a5f7-1a099491b679
 Accept: application/json
 
 ###
@@ -21,3 +21,6 @@ Content-Type: application/json
 {
   "name":"Dental Office C- Updated"
 }
+###
+Delete {{CleanTeeth.API_HostAddress}}/01a24fe3-ca7f-7d05-8f53-ce14fe23aadb
+Content-Type: application/json

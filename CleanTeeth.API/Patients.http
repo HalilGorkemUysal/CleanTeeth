@@ -1,0 +1,9 @@
+@CleanTeeth.API_HostAddress = http://localhost:5292/api/Patients
+
+Post {{CleanTeeth.API_HostAddress}}
+Content-Type: application/json
+
+{
+  "name":"Patient-1",
+  "email":"patient1@gmail.com"
+}

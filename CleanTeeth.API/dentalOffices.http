@@ -13,3 +13,11 @@ Content-Type: application/json
 ###
 GET {{CleanTeeth.API_HostAddress}}
 Accept: application/json
+
+###
+Put {{CleanTeeth.API_HostAddress}}/01a24fe3-ca7f-7d05-8f53-ce14fe23aadb
+Content-Type: application/json
+
+{
+  "name":"Dental Office C- Updated"
+}

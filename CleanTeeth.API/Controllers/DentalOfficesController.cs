@@ -1,9 +1,11 @@
 ﻿using CleanTeeth.API.DTOs.DentalOffices;
 using CleanTeeth.Application.Features.DentalOffices.Commands.CreateDentalOffice;
+using CleanTeeth.Application.Features.DentalOffices.Commands.UpdateDentalOffice;
 using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeDetail;
 using CleanTeeth.Application.Features.DentalOffices.Queries.GetDentalOfficeList;
 using MediatR;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CleanTeeth.API.Controllers
@@ -42,6 +44,20 @@ namespace CleanTeeth.API.Controllers
 
             var result = await _mediator.Send(query);
             return Ok(result);
+        }
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateDentalOffice(Guid id, UpdateDentalOfficeDto updateDentalOfficeDto)
+        {
+            var command = new UpdateDentalOfficeCommand
+            {
+                Id = id,
+                Name = updateDentalOfficeDto.Name
+            };
+
+            await _mediator.Send(command);
+            return NoContent();
         }
     }
 }

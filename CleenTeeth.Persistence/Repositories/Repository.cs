@@ -10,7 +10,7 @@ namespace CleenTeeth.Persistence.Repositories
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        private protected readonly CleanTeethDbContext _context;
+        private readonly CleanTeethDbContext _context;
         public Repository(CleanTeethDbContext context)
         {
             _context = context;

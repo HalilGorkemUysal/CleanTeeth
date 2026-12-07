@@ -25,6 +25,8 @@ namespace CleenTeeth.Persistence
 
             services.AddScoped<IUnitOfWork, UnitOfWorkEFCore>();
 
+            services.AddScoped<IPatientRepository, PatientRepository>();
+
             return services;
         }
     }

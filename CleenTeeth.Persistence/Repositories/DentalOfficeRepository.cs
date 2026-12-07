@@ -10,10 +10,9 @@ namespace CleenTeeth.Persistence.Repositories
 {
     public class DentalOfficeRepository : Repository<DentalOffice> , IDentalOfficeRepository
     {
-        private readonly CleanTeethDbContext _context;
         public DentalOfficeRepository(CleanTeethDbContext context) : base(context)
         {
-            _context = context;
+            
         }
     }
 }

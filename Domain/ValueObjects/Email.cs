@@ -11,6 +11,8 @@ namespace Domain.ValueObjects
     {                         //Değer aynıysa nesne de aynıdır.
         public string Value { get; } = null!;//Bu değer okunabilir ama değiştirilemez.
                                              //Yalnızca nesne oluşturulurken bir kere atanır.
+
+        public Email() { }
         public Email(string email)
         {
             if (string.IsNullOrWhiteSpace(email))

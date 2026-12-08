@@ -8,5 +8,8 @@ Content-Type: application/json
   "email":"patient2@gmail.com"
 }
 ###
-Get {{CleanTeeth.API_HostAddress}}?page=2&recordsPerPage=1
+Get {{CleanTeeth.API_HostAddress}}?page=1&recordsPerPage=10
+Accept: application/json
+###
+Get {{CleanTeeth.API_HostAddress}}/01a25103-7320-7a2f-91c2-182c5a9215f0
 Accept: application/json

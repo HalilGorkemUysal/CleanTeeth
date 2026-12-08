@@ -2,6 +2,7 @@
 using CleanTeeth.API.Utilities;
 using CleanTeeth.Application.Contracts.Repositories;
 using CleanTeeth.Application.Features.Patients.Commands.CreatePatient;
+using CleanTeeth.Application.Features.Patients.Queries.GetPatientDetail;
 using CleanTeeth.Application.Features.Patients.Queries.GetPatientList;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -43,6 +44,14 @@ namespace CleanTeeth.API.Controllers
             HttpContext.InsertPaginationInformationHeader(result.TotalAmountOfRecords);
 
             return result.Elements;
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<PatientDetailDTO>> Get(Guid id)
+        {
+            var query = new GetPatientDetailQuery { Id = id };
+
+            return await _mediator.Send(query);
         }
     }
 }

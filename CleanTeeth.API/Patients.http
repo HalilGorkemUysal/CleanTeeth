@@ -4,6 +4,9 @@ Post {{CleanTeeth.API_HostAddress}}
 Content-Type: application/json
 
 {
-  "name":"Patient-1",
-  "email":"patient1@gmail.com"
+  "name":"Patient-2",
+  "email":"patient2@gmail.com"
 }
+###
+Get {{CleanTeeth.API_HostAddress}}?page=2&recordsPerPage=1
+Accept: application/json

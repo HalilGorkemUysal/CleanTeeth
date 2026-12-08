@@ -13,5 +13,6 @@ namespace CleanTeeth.Application.Contracts.Repositories
         Task<T> Add(T entity);
         Task Update(T entity);
         Task Delete(T entity);
+        Task<int> GetTotalAmountOfRecords();
     }
 }

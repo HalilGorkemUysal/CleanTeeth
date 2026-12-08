@@ -37,6 +37,11 @@ namespace CleenTeeth.Persistence.Repositories
             return await _context.Set<T>().FindAsync(id);
         }
 
+        public async Task<int> GetTotalAmountOfRecords()
+        {
+            return await _context.Set<T>().CountAsync();
+        }
+
         public Task Update(T entity)
         {
             _context.Update(entity);

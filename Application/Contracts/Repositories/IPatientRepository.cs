@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using CleanTeeth.Application.Features.Patients.Queries.GetPatientList;
+using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,5 +10,6 @@ namespace CleanTeeth.Application.Contracts.Repositories
 {
     public interface IPatientRepository : IRepository<Patient>
     {
+        Task<IEnumerable<Patient>> GetFiltered(PatientsFilterDTO filter);
     }
 }
